@@ -4,6 +4,13 @@ Thứ tự ưu tiên cho session tiếp theo.
 
 ---
 
+## 🆕 Loại nhân sự khỏi theo dõi KPI (2026-12-14, hub AIUS-001 D128)
+- [ ] **[TT] 🟠 Redeploy GAS** — dán `Config.gs` · `KpiEngineH2.gs` · `AdminService.gs` → Deploy → New version (giữ URL).
+- [ ] **[CC]** Sau redeploy: đọc lại `kpi-leaderboard` live — không còn diepbtn/quynhnny; teamlead CV = tutv3, PTKD MN = quynhvn6 ‹G:anh 2026-12-14›
+- 💡 ĐX (chưa giao): ô "Ngày nghiệm thu" ở Việc lớn → Chi tiết (chấm bù không bị tính trễ hạn) · M3 mỗi link chứng chỉ chỉ tính 1 lần + chặn link ổ mạng.
+
+---
+
 ## 🆕 KPI tự tính khung D70 — 5 CR gom 1 đợt (2026-10-09, hub AIUS-001 D62–D70) — CHỜ [TT] REDEPLOY
 - [x] **[CC]** Engine `KpiEngineH2.gs` + CR-A/B/C/D/E (FE + GAS) + test (ví dụ email A 92% / B 40%). Playwright 156/156 (+zz 4). Chưa commit.
 - [ ] **[TT] 🟠 Duyệt diff → commit/push** (FE GitHub Pages có hiệu lực ngay khi push — nên push SAU khi redeploy GAS để FE mới không gọi route chưa có).

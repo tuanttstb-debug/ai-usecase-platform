@@ -764,6 +764,7 @@ function submitSelfAssessment_(recordId, data) {
  */
 function isChampionForTeam_(email, team) {
   if (!email || !team) return false;
+  if (isKpiExcludedUser_(email)) return false;   // đã rời theo dõi → không còn quyền teamlead (Config.gs)
   var normalizedEmail = String(email).toLowerCase().trim();
   var normalizedTeam  = String(team).toLowerCase().trim();
   try {

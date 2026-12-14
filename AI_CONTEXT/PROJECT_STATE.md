@@ -1,5 +1,9 @@
 # PROJECT STATE
 
+**2026-12-14 — KPI: loại diepbtn + quynhnny khỏi theo dõi (CV chỉ còn teamlead tutv3, PTKD MN chỉ còn quynhvn6).** Danh sách `KPI_EXCLUDE_USERS` (Config.gs) → engine bỏ khỏi mọi bảng KPI + `isChampionForTeam_` thu quyền teamlead; User_Master giữ nguyên. **Chờ [TT] redeploy GAS** (3 file). Hub D128.
+
+---
+
 **2026-11-03 — UI/UX v2 ĐỢT 2–4 (anh duyệt đợt 1 → làm gộp phần còn lại). HOÀN TẤT nâng cấp 12 trang. Chỉ giao diện, không đổi GAS.**
 Khung trang `.app-container.view-wrap` (1200/960) thay style inline · bỏ padding chồng (Trang chủ, Cập nhật US, Leaderboard, Đăng ký) · bảng chỉ-đọc ≥5 cột tự thành THẺ trên điện thoại ≤640px (`shell.js` MutationObserver gắn `.is-stacked` + `data-label`; `data-no-stack` để tắt) · thẻ KPI gọn (biểu tượng trái) · emoji → Font Awesome (tiêu đề Leaderboard, Copy, tái dùng, chuỗi tuần, toast, ⏳) · huy chương top 3 `.rank-medal` · màu viết cứng trong JS → bảng v4 (Submitted = xanh, Xuất sắc = tím `#6D28D9`) · Chart.js theo phông/màu token · `.form-input` (trước không có CSS) = `.form-control` + mũi tên select · sửa lỗi cũ: nút lồng nút ở ô chọn use case (Cập nhật US) làm mũi tên rơi khỏi ô · dọn 83 rule CSS chết (admin-gate, score-ring/preview/bar, cat-card, portal-header, app-header, skeleton) · banner v4 đầu 5 tài liệu thiết kế cũ. Cache `?v=20261103d`. Playwright 176/176 · soát 20 màn × 2 khổ (1366 + 390) với dữ liệu mock + dump thật: 0 tràn ngang, 0 emoji, 0 chữ < 12px, 0 lỗi JS · dark mode soát 3 màn.
 

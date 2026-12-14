@@ -487,6 +487,16 @@ var H2_TEAMLEAD_WEIGHTS = { SELF: 0.40, TEAM: 0.30, BIG_TASK: 0.20, RD: 0.10 };
 var H2_RD_PERIODS = ['T10/2026', 'T11/2026', 'T12/2026'];
 var H2_KPI_PASS = 70;  // ngưỡng "đạt KPI cá nhân" cho T-KPI-2 (% thành viên ≥70%)
 
+// ── Loại hẳn khỏi theo dõi KPI + thu quyền teamlead (giữ tài khoản đăng nhập — User_Master dùng chung SHTD) ──
+// 2026-12-14 (anh Tuân): team CV1 gộp CV2 → "CV", teamlead duy nhất tutv3; diepbtn không còn theo dõi.
+// 2026-12-14 (anh Tuân): PTKD MN còn 1 teamlead duy nhất quynhvn6; quynhnny không còn theo dõi.
+// Username viết thường. Bỏ tên khỏi danh sách = khôi phục.
+var KPI_EXCLUDE_USERS = ['diepbtn', 'quynhnny'];
+function isKpiExcludedUser_(username) {
+  var u = String(username || '').trim().toLowerCase().split('@')[0];   // nhận cả username lẫn email
+  return !!u && KPI_EXCLUDE_USERS.indexOf(u) !== -1;
+}
+
 // ── KPI PM (Đợt 2) — bản A đã chốt (D10 hub) 30/20/30/20 ──────────
 // A1 (KPI cá nhân PM) + A2 (bình quân toàn TT) tính tự động; A3 (milestone Action Plan) +
 // A4 (đóng góp hệ sinh thái, checklist) nhập tay (dữ liệu ở SHTD/hub).

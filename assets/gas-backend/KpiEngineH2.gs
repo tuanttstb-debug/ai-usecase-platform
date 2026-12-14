@@ -247,7 +247,9 @@ function _kpiRdScore_(rows) {
 function _kpiComputeAll_(input) {
   input = input || {};
   var idx = _kpiIndex_(input);
-  var users = (input.users || []).filter(function (u) { return u && u.username && u.active !== false; });
+  var users = (input.users || []).filter(function (u) {
+    return u && u.username && u.active !== false && !isKpiExcludedUser_(u.username);
+  });
 
   var members = users.map(function (u) { return _kpiMemberFor_(u, idx, input.reuseByOwner); });
   var byUser = {};

@@ -1,5 +1,13 @@
 # SESSION HANDOVER
 
+## Session: 2026-12-14 — Loại diepbtn + quynhnny khỏi KPI (1 teamlead/team) · rà lỗi nghiệm thu VL + M3 — hub AIUS-001 D128
+- **Task completed:** `KPI_EXCLUDE_USERS` + `isKpiExcludedUser_` (Config.gs) → engine bỏ khỏi bảng cá nhân, bảng teamlead, bình quân TT (`KpiEngineH2._kpiComputeAll_`); `isChampionForTeam_` thu quyền teamlead. CV (gộp CV1+CV2) chỉ còn tutv3; PTKD MN chỉ còn quynhvn6. Rà 3 lỗi anh báo: bấm Đạt hạng mục (DB có ghi, M1 không đổi do nghiệm thu sau hạn) · T2 tutv3 = 0 (0/8 thành viên ≥70, đúng luật) · M3 dungntp8 75% (đọc trước khi chị bấm Hoàn thành 2 khóa; live = 120).
+- **Files changed:** `assets/gas-backend/{Config,KpiEngineH2,AdminService}.gs` · `tests/18-kpi-engine-h2.spec.js` (+1 ca). Không đụng User_Master (dùng chung SHTD — vẫn đăng nhập được).
+- **Decision made:** loại bằng danh sách cấu hình trong code, không sửa role/Active trên User_Master; bỏ tên khỏi danh sách = khôi phục.
+- **Blocker:** [TT] redeploy GAS (Config.gs · KpiEngineH2.gs · AdminService.gs) mới có hiệu lực live.
+- **Next step:** [TT] redeploy → [CC] đọc lại kpi-leaderboard live (không còn diepbtn/quynhnny). ĐX chưa giao: ô "Ngày nghiệm thu" ở màn Việc lớn (GAS đã nhận `Accepted_Date`) · M3 chỉ tính 1 lần mỗi link chứng chỉ + chặn link ổ mạng gắn `https://` (dungntp8 KH-0111/0112, huongptt22 KH-0106/0107).
+- **Regression risk:** thấp — chỉ lọc thêm 2 username; Playwright 185/185 (trước khi thêm quynhnny) + 19/19 test KPI/route sau khi thêm.
+
 ## Session: 2026-11-03 #3 — UI/UX v2 đợt 2–4: hoàn tất 12 trang (anh: "triển khai toàn bộ các đợt còn lại")
 - **Task completed:** khung trang chuẩn · bảng → thẻ trên điện thoại · thẻ KPI gọn · emoji → FA · màu JS → bảng v4 · Chart.js theo token · `.form-input` có kiểu · sửa nút lồng nút (Cập nhật US) · dọn 83 rule CSS chết · banner v4 ở tài liệu thiết kế cũ.
 - **Files changed:** `assets/css/*` · `assets/js/{shell,dashboard,leaderboard,library,uc-detail-view,weekly-update,toast,duplicate-check,constants,learning-plan,scoring-h2,us-h1,workflow-catalog,workflow-coverage}.js` · `index.html` · `login.html` · `change-password.html` · `DESIGN_SYSTEM.md` `DESIGN_TOKENS.md` `COMPONENT_GUIDELINES.md` `UIUX_SYSTEM.md` `RESPONSIVE_GUIDE.md`.

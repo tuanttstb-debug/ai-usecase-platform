@@ -186,4 +186,23 @@ test.describe('CR-D · Engine KPI D70 — ví dụ tính bản trình 06/10', ()
     expect(a.detail.m4_activities).toBe(2);
     expect(a.m4).toBe(120);
   });
+
+  test('KPI_EXCLUDE_USERS: người bị loại mất khỏi bảng cá nhân + teamlead, không vào mẫu số T2', () => {
+    const inp = exampleInput();
+    inp.users.push({ username: 'tl.cu', display_name: 'Trưởng nhóm cũ', role: 'teamlead', team: 'Đội X', active: true });
+    const before = E._kpiComputeAll_(inp);
+    expect(before.teamleads.map((t) => t.username)).toContain('tl.cu');
+    const keep = E.KPI_EXCLUDE_USERS.slice();
+    E.KPI_EXCLUDE_USERS.push('tl.cu');
+    try {
+      expect(E.isKpiExcludedUser_('TL.CU@bank.example')).toBe(true);
+      const after = E._kpiComputeAll_(inp);
+      expect(after.members.map((m) => m.username)).not.toContain('tl.cu');
+      expect(after.teamleads.map((t) => t.username)).not.toContain('tl.cu');
+      const x = after.teamleads.find((t) => t.username === 'tl.x');
+      expect(x.team_size).toBe(before.teamleads.find((t) => t.username === 'tl.x').team_size);
+    } finally {
+      E.KPI_EXCLUDE_USERS.length = 0; keep.forEach((u) => E.KPI_EXCLUDE_USERS.push(u));
+    }
+  });
 });
