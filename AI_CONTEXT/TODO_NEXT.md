@@ -5,8 +5,8 @@ Thứ tự ưu tiên cho session tiếp theo.
 ---
 
 ## 🆕 Loại nhân sự khỏi theo dõi KPI (2026-12-14, hub AIUS-001 D128)
-- [ ] **[TT] 🟠 Redeploy GAS** — dán `Config.gs` · `KpiEngineH2.gs` · `AdminService.gs` → Deploy → New version (giữ URL).
-- [ ] **[CC]** Sau redeploy: đọc lại `kpi-leaderboard` live — không còn diepbtn/quynhnny; teamlead CV = tutv3, PTKD MN = quynhvn6 ‹G:anh 2026-12-14›
+- [x] 2026-12-22 **[CC]** deploy GAS @65 bằng `clasp` (anh giao, giữ URL).
+- [x] 2026-12-22 đọc lại `kpi-leaderboard` live: không còn diepbtn/quynhnny; teamlead CV = tutv3, PTKD MN = quynhvn6.
 - 💡 ĐX (chưa giao): ô "Ngày nghiệm thu" ở Việc lớn → Chi tiết (chấm bù không bị tính trễ hạn) · M3 mỗi link chứng chỉ chỉ tính 1 lần + chặn link ổ mạng.
 
 ---
